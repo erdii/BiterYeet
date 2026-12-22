@@ -1,0 +1,8 @@
+{
+    "name": "BiterYeetTests",
+    "version": "0.0.1",
+    "title": "Biter Yeet tests",
+    "author": "erdii",
+    "factorio_version": "2.1",
+    "dependencies": ["base", "BiterYeet"]
+}

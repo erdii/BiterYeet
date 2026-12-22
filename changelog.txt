@@ -1,0 +1,8 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 12/22/2026
+  Features:
+    - Biter nests get three launchers pointing in random directions and fling every biter they spawn.
+    - Flung biters deal impact damage around their landing spot and take half of it themselves.
+    - Biters that land on water or lava are lost.
+    - Flung biters spin in the air and go mimimimi.

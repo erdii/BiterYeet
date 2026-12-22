@@ -1,0 +1,12 @@
+{
+    "name": "BiterYeet",
+    "version": "0.1.0",
+    "title": "Biter Yeet",
+    "author": "erdii2",
+    "factorio_version": "2.1",
+    "homepage": "https://github.com/erdii/BiterYeet",
+    "dependencies": [
+        "base >= 2.1.20",
+        "RenaiTransportation >= 2.3.6"],
+    "description": "Biter nests grow launchers and fling every biter they spawn across the map. Landings hurt: the biter, other biters, your factory and the trees."
+}
