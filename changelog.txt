@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 12/22/2026
+  Changes:
+    - The mimimi of a flying biter now lasts as long as its flight and no longer runs on after the landing.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 12/22/2026
   Features:
