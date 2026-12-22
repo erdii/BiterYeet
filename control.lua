@@ -11,8 +11,9 @@ local LAUNCHER_SCALE = 2.5
 -- full turns per tick, in either direction
 local MIN_SPIN = 0.05
 local MAX_SPIN = 0.15
--- length of sounds/mimimi.ogg in ticks; it is replayed this often for as long as a biter flies
-local MIMIMI_TICKS = 42
+-- one mi lasts this many ticks, and the longest clip holds this many of them
+local MI_TICKS = 6
+local MI_PER_CLIP = 7
 -- frame of Renai Transportation's EjectorHatchFrames animation that points east
 local EAST_FRAME = 3
 
@@ -54,6 +55,14 @@ script.on_event(defines.events.on_object_destroyed, function(event)
 		storage.launchers[event.useful_id] = nil
 	end
 end)
+
+-- Plays as many mi as fit into the rest of the flight, up to one full clip, so the sound stops at the landing.
+local function mimimi(surface, position, TicksLeft)
+	local count = math.min(MI_PER_CLIP, math.floor(TicksLeft/MI_TICKS))
+	if (count >= 1) then
+		surface.play_sound({path = "biter-yeet-mimimi-"..count, position = position})
+	end
+end
 
 -- units with an unusual run animation have no sprite of their own and fly as their icon
 local function SpriteOf(name)
@@ -105,7 +114,7 @@ script.on_event(defines.events.on_entity_spawned, function(event)
 	})
 	biter.destroy()
 	surface.play_sound({path = "RTThrow", position = start})
-	surface.play_sound({path = "biter-yeet-mimimi", position = start})
+	mimimi(surface, start, AirTime)
 end)
 
 -- heavier and faster biters hit harder; the biter itself takes half
@@ -157,8 +166,8 @@ script.on_event(defines.events.on_tick, function(event)
 			flight.sprite.target = position
 			flight.sprite.orientation = (flight.sprite.orientation + flight.spin) % 1
 			flight.shadow.target = {point.x + point.height, point.y}
-			if (duration % MIMIMI_TICKS == 0) then
-				flight.surface.play_sound({path = "biter-yeet-mimimi", position = position})
+			if (duration % (MI_TICKS*MI_PER_CLIP) == 0) then
+				mimimi(flight.surface, position, flight.AirTime - duration)
 			end
 		end
 	end

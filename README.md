@@ -5,7 +5,7 @@ A Factorio 2.1 mod. Every biter nest grows three launchers pointing in random di
 ## Behaviour
 
 - A nest gets its launchers the first time it spawns a biter. The directions are random per nest and stay fixed.
-- Each spawned biter flies 15–60 tiles at a random speed of 0.3–0.8 tiles per tick. In the air it is drawn as a sprite that spins at a random rate in a random direction, with a looping mimimimi sound. The biter itself leaves the world for the flight and a fresh one of the same kind lands, so it cannot be shot down mid-air.
+- Each spawned biter flies 15–60 tiles at a random speed of 0.3–0.8 tiles per tick. In the air it is drawn as a sprite that spins at a random rate in a random direction, with a mimimimi sound that lasts as long as the flight, to a tenth of a second: full clips of seven mi, then a shorter cut of the same take for the rest. The biter itself leaves the world for the flight and a fresh one of the same kind lands, so it cannot be shot down mid-air.
 - A biter that lands on water, lava or any other tile it cannot stand on is lost with a splash.
 - On landing it deals impact damage (its max health times its speed) to everything with health within 2.5 tiles, and takes half of that itself.
 

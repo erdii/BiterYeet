@@ -77,6 +77,14 @@ cases.flight_plan = {
 	end
 }
 
+cases.mimimi_clips_exist = {
+	function()
+		for count = 1, 7 do
+			assert(helpers.is_valid_sound_path("biter-yeet-mimimi-"..count), "no clip with "..count.." mi")
+		end
+	end
+}
+
 cases.units_have_flight_sprites = {
 	function()
 		for _, name in pairs({"small-biter", "behemoth-biter", "small-spitter", "behemoth-spitter"}) do
